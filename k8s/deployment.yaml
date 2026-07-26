@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fantrack-deployment
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fantrack
+  template:
+    metadata:
+      labels:
+        app: fantrack
+    spec:
+      containers:
+        - name: fantrack
+          image: fantrack:latest
+          imagePullPolicy: Never   # ✅ IMPORTANT FIX
+          ports:
+            - containerPort: 8000
